@@ -290,7 +290,10 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
 }
 @media (max-width:380px){
   .nav .btn{font-size:.72rem;padding:.5rem .55rem}
-  .hero h1{font-size:17vw}
+  .hero-grid{min-height:29rem;padding-bottom:2.5rem}
+  .hero-copy{max-width:16rem}
+  .hero h1{font-size:18vw}
+  .rotisserie-3d{right:-15%;width:94%;height:285px;opacity:.68}
   #list{grid-template-columns:1fr}
   .it{min-height:0}
 }
@@ -331,13 +334,15 @@ footer{border-radius:2rem 2rem 0 0}
   .hero{border-radius:0 0 1.5rem 1.5rem}
   .nav{margin-top:.45rem;padding:.55rem .65rem}
   .nav .logo{font-size:1.25rem}
-  .hero-grid{min-height:28rem;padding-block:2.8rem 4.2rem}
-  .hero-copy{padding-top:.5rem}
+  .hero-grid{min-height:31rem;padding:2.4rem 0 3.1rem;display:block;position:relative}
+  .hero-copy{padding-top:.65rem;max-width:18rem;position:relative;z-index:3}
   .hero-copy::before{width:2.5rem;margin-bottom:1rem}
   .hero h1{font-size:clamp(4rem,20vw,5.6rem);letter-spacing:-.1em}
   .hero .cta{position:relative;z-index:3}
   .hero .cta .btn{border-radius:999px;box-shadow:0 10px 24px #8a5d1f33}
-  .rotisserie-3d{right:-14%;bottom:.7rem;opacity:.56;filter:drop-shadow(0 24px 26px #0009)}
+  .rotisserie-3d{right:-9%;bottom:1.15rem;width:88%;height:clamp(275px,74vw,345px);opacity:.72;filter:drop-shadow(0 24px 26px #0009)}
+  .rotisserie-3d::before{bottom:7%;width:70%;height:16%;filter:blur(15px)}
+  .hero-grid::after{right:-12%;top:31%;width:76vw;opacity:.55}
   section{padding-block:3.75rem}
   .spec{gap:.85rem}
   .tile{border-radius:1rem;min-height:270px}
@@ -604,13 +609,15 @@ const canvas=document.querySelector('#rotisserie-canvas');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
-renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);
+const stageWidth=()=>Math.max(1,stage.clientWidth);
+const stageHeight=()=>Math.max(1,stage.clientHeight);
+renderer.setSize(stageWidth(),stageHeight(),false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.12;
 
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(33,stage.clientWidth/Math.max(1,stage.clientHeight),.1,100);
+const camera=new THREE.PerspectiveCamera(33,stageWidth()/stageHeight(),.1,100);
 camera.position.set(0,.05,8.4);
 scene.add(new THREE.HemisphereLight(0xffe6c8,0x291006,2.1));
 const key=new THREE.DirectionalLight(0xffd5a5,3.2);key.position.set(-3,4,5);scene.add(key);
@@ -842,8 +849,14 @@ function animate(){
  renderer.render(scene,camera);
 }
 animate();
-function resize(){renderer.setSize(Math.max(1,stage.clientWidth),Math.max(1,stage.clientHeight),false);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+function resize(){
+ const width=stageWidth(),height=stageHeight();
+ renderer.setSize(width,height,false);
+ camera.aspect=width/height;
+ camera.updateProjectionMatrix();
+}
 addEventListener('resize',resize);
+if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);
 
 </script>
 </body>
