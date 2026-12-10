@@ -14,11 +14,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Ankara", "servesCuisine": ["Cuisine turque", "Kebab", "Grillades"], "telephone": "+33388860789", "address": {"@type": "PostalAddress", "streetAddress": "4 A rue du Maréchal Leclerc", "postalCode": "67110", "addressLocality": "Niederbronn-les-Bains", "addressCountry": "FR"}, "hasMap": "https://www.google.com/maps/search/?api=1&query=Ankara+restaurant+4A+rue+du+Mar%C3%A9chal+Leclerc+67110+Niederbronn-les-Bains", "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": "Monday", "opens": "10:00", "closes": "23:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], "opens": "09:00", "closes": "23:00"}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F7F4F1;--ink:#1D1816;--muted:#625A55;--coal:#171210;--coal-ink:#F7F4F1;--red:#C8202B;--gold:#F2B33D;--line:#d8d0ca;--alt:#EDE7E2;--card:#fff;
-  --head:"Bebas Neue","Arial Narrow",Impact,sans-serif;--body:"Manrope","Helvetica Neue",Arial,sans-serif;--accent:"DM Serif Display",Georgia,serif;
+  --head:"Syne","Helvetica Neue",Arial,sans-serif;--body:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;--accent:"DM Serif Display",Georgia,serif;
   color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#110D0C;--ink:#F1ECE8;--muted:#B0A7A1;--line:#3a302c;--alt:#1A1412;--card:#211a17;color-scheme:dark}}
@@ -43,7 +43,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-spacing:-.025em;text-transform:uppercase}
 .btn{display:inline-block;font-weight:700;text-decoration:none;background:var(--red);color:#fff;padding:.8rem 1.5rem;border-radius:4px;border:2px solid var(--red);cursor:pointer;font:700 1rem var(--body)}
 .btn{position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,background .25s ease,border-color .25s ease}
 .btn::after{content:"";position:absolute;inset:0 auto 0 -120%;width:70%;background:linear-gradient(105deg,transparent,#ffffff55,transparent);transform:skewX(-18deg);transition:left .55s ease}.btn:hover::after{left:140%}
@@ -75,7 +75,7 @@ h1,h2,h3{font-family:var(--head);font-weight:400;margin:0;line-height:1;letter-s
 .arch:hover svg{transform:scale(1.04) rotate(1deg)}
 .arch::after{content:"";position:absolute;inset:12px 12px 0;border:2px solid #ffffffb0;border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
 .ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding-block:.85rem}
-.ticker div{display:inline-block;font-family:var(--head);font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;letter-spacing:.04em;animation:tick 38s linear infinite}.ticker span{display:inline-block;transition:color .25s ease;}.ticker span:hover{color:var(--gold)}
+.ticker div{display:inline-block;font-family:var(--head);font-weight:700;font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;letter-spacing:.04em;animation:tick 38s linear infinite}.ticker span{display:inline-block;transition:color .25s ease;}.ticker span:hover{color:var(--gold)}
 .ticker span{margin-inline:1.3rem}
 @keyframes tick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.ticker div,.badge.open i,.hcard,.hero .tag,.hero h1,.hero .lead,.hero .badge,.hero .cta,.it{animation:none}.reveal{opacity:1;transform:none;transition:none}.tile,.pcard,.btn,.pcard img,.tile.ph img,.arch svg{transition:none}html{scroll-behavior:auto}}
