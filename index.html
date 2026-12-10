@@ -56,8 +56,8 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 .btn.line:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* Hero */
-.hero{background:radial-gradient(circle at 84% 18%,#c8202b33 0,transparent 28%),var(--coal);color:var(--coal-ink);overflow:hidden;position:relative}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(135deg,transparent 0 48%,#fff 49% 50%,transparent 51%);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.hero{background:radial-gradient(ellipse at 84% 8%,#d12a3538 0,transparent 34%),radial-gradient(ellipse at 18% 92%,#8a1b2428 0,transparent 44%),linear-gradient(135deg,#15100f 0%,#1d1513 62%,#120d0c 100%);color:var(--coal-ink);overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,#ffffff08 0,transparent 54%),linear-gradient(to bottom,transparent 55%,#08060535 100%);opacity:.8}
 .hero::after{content:"";position:absolute;z-index:0;width:28rem;height:28rem;right:-10rem;top:4rem;border-radius:50%;background:radial-gradient(circle,#e0343f66 0,transparent 68%);filter:blur(10px);animation:hero-orbit 9s ease-in-out infinite alternate;pointer-events:none}.hero>.wrap,.hero>.ticker{position:relative;z-index:1}
 .nav{display:flex;align-items:center;gap:1.5rem;padding-block:1.2rem}
 .nav .logo{font-family:var(--head);font-size:1.6rem;text-decoration:none;letter-spacing:.04em}
