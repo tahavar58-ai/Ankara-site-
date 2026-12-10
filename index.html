@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ankara Restaurant, kebab, grillades et spécialités turques à Niederbronn-les-Bains</title>
-<meta name="claude:search" content="Site vitrine du restaurant turc Ankara à Niederbronn-les-Bains, en Alsace : grillades, kebab, tacos, pide et pizza turque. Carte complète avec prix, photos des plats, horaires tous les jours, téléphone, commande Uber Eats, avis Google et plan d’accès. Style charbon et rouge.">
-<meta name="description" content="Découvrez Ankara à Niederbronn-les-Bains : grillades, kebab, pide, pizzas et spécialités turques. Carte, horaires, téléphone et Uber Eats.">
+<meta name="claude:search" content="Site vitrine du restaurant turc Ankara à Niederbronn-les-Bains, en Alsace : grillades, kebab, tacos, pide et pizza turque. Carte complète avec prix, photos des plats, horaires tous les jours, téléphone, avis Google et plan d’accès. Style charbon et rouge.">
+<meta name="description" content="Découvrez Ankara à Niederbronn-les-Bains : grillades, kebab, pide, pizzas et spécialités turques. Carte, horaires, téléphone.">
 <meta name="theme-color" content="#171210">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:title" content="Ankara, restaurant turc à Niederbronn-les-Bains">
@@ -66,8 +66,10 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 .nav ul a{position:relative;transition:opacity .25s ease}
 .nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-6px;height:2px;background:var(--gold);transition:right .25s ease}
 .nav ul a:hover{opacity:1}.nav ul a:hover::after{right:0}
-.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:2rem;align-items:end;padding-top:clamp(1.5rem,4vw,3rem)}
-.hero h1{font-size:clamp(4.5rem,15vw,11rem);line-height:.84;margin-left:-.02em;letter-spacing:-.06em}
+.hero-grid{display:grid;grid-template-columns:1.45fr 1fr;gap:2rem;align-items:end;min-height:31rem;padding-top:clamp(1.5rem,4vw,3rem);position:relative}
+.hero-copy{align-self:end;position:relative;z-index:2;padding-bottom:clamp(2rem,5vw,4rem)}
+.hero-durum{position:absolute;z-index:0;right:2%;bottom:2.2rem;width:clamp(260px,38vw,520px);opacity:.25;filter:saturate(.9) contrast(1.08);transform:rotate(4deg);pointer-events:none;user-select:none}
+.hero h1{font-size:clamp(4rem,9vw,8rem);line-height:.84;margin-left:-.02em;letter-spacing:-.07em;text-shadow:0 8px 30px #0008}
 .hero .lead{max-width:34ch;font:400 clamp(1.25rem,2.3vw,1.65rem)/1.35 var(--accent);letter-spacing:-.01em;margin:1.6rem 0 1.4rem}
 .badge{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;margin:0 0 1.6rem;padding:.4rem .9rem;border:1px solid #ffffff40;border-radius:999px;font-size:.98rem}
 .badge i{width:.65rem;height:.65rem;border-radius:50%;background:#777}
@@ -78,7 +80,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 .arch svg{width:100%;height:100%;display:block;transition:transform .8s cubic-bezier(.22,1,.36,1)}
 .arch:hover svg{transform:scale(1.04) rotate(1deg)}
 .arch::after{content:"";position:absolute;inset:12px 12px 0;border:2px solid #ffffffb0;border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
-.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding-block:.85rem}
+.ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding-block:.85rem;transform:rotate(-2deg) scale(1.03);transform-origin:center;position:relative;z-index:2;margin-block:-.35rem}
 .ticker div{display:inline-block;font-family:var(--head);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.8rem);text-transform:uppercase;letter-spacing:.04em;animation:tick 38s linear infinite}.ticker span{display:inline-block;transition:color .25s ease;}.ticker span:hover{color:var(--gold)}
 .ticker span{margin-inline:1.3rem}
 @keyframes tick{to{transform:translateX(-50%)}}
@@ -207,6 +209,7 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
   .nav ul.open a{display:block;padding:.7rem .6rem;opacity:1}
   .pop-grid{grid-template-columns:1fr 1fr}.pcard img{height:130px}
   .hero .cta .btn{width:100%;text-align:center}
+  .ticker{transform:rotate(-1.5deg) scale(1.04);margin-block:-.25rem}
 }
 
 .hero-grid{align-items:center}
@@ -251,9 +254,10 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
   .nav .logo{font-size:1.35rem;letter-spacing:-.04em;white-space:nowrap}
   .nav .btn{padding:.55rem .7rem;font-size:.78rem;white-space:nowrap}
   .burger{flex:0 0 42px;width:42px;height:40px}
-  .hero-grid{gap:1.15rem;padding-top:1.25rem}
-  .hero h1{display:block;width:100%;max-width:100%;font-size:clamp(3.8rem,19vw,5.5rem);line-height:.9;letter-spacing:-.11em;white-space:nowrap;overflow:visible}
-  .hero .lead{max-width:100%;font-size:1.05rem;line-height:1.45;margin:1.2rem 0}
+  .hero-grid{gap:1.15rem;padding-top:1.25rem;min-height:0}
+  .hero-copy{padding-bottom:1rem}
+  .hero-durum{right:-18%;bottom:8.5rem;width:78%;opacity:.17;transform:rotate(8deg)}
+  .hero h1{display:block;width:100%;max-width:100%;font-size:clamp(3.5rem,17vw,5.2rem);line-height:.9;letter-spacing:-.11em;white-space:nowrap;overflow:visible}
   .hero .tag{max-width:100%;letter-spacing:.14em;line-height:1.25}
   .badge{max-width:100%;font-size:.82rem}
   h2{font-size:clamp(2rem,10vw,3rem);line-height:1.04;letter-spacing:-.055em;overflow-wrap:break-word}
@@ -274,7 +278,7 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
 }
 @media (max-width:380px){
   .nav .btn{font-size:.72rem;padding:.5rem .55rem}
-  .hero h1{font-size:18.5vw}
+  .hero h1{font-size:17vw}
   #list{grid-template-columns:1fr}
   .it{min-height:0}
 }
@@ -290,16 +294,16 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
     <nav class="nav" aria-label="Navigation principale">
       <a class="logo" href="#">Ankara</a>
       <ul id="site-nav"><li><a href="#carte">La carte</a></li><li><a href="#avis">Avis</a></li><li><a href="#venir">Nous trouver</a></li></ul>
-      <a class="btn" href="https://www.ubereats.com/fr/store/ankara-restaurant/C1FfeYFoWXKOtuSmWRKifg" target="_blank" rel="noopener noreferrer">Commander</a>
+      <a class="btn" href="tel:+33388860789">Appeler</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     </nav>
     <div class="hero-grid">
-      <div>
+      <img class="hero-durum" src="assets/durum-hero.png" alt="" aria-hidden="true">
+      <div class="hero-copy">
         <p class="tag">Le goût du feu</p>
         <h1>Ankara</h1>
-        <p class="lead">Grillades généreuses, kebabs, pide et pizzas turques. Les saveurs qui rassemblent, dans une ambiance conviviale à <span class="nb">Niederbronn-les-Bains</span>.</p>
         <p class="badge" id="badge"><i></i><span>Ouvert tous les jours</span></p>
-        <div class="cta"><a class="btn" href="#carte">Découvrir la carte</a><a class="btn line" href="https://www.ubereats.com/fr/store/ankara-restaurant/C1FfeYFoWXKOtuSmWRKifg" target="_blank" rel="noopener noreferrer">Commander sur Uber Eats ↗</a><a class="btn line" href="tel:+33388860789">Appeler 03 88 86 07 89</a></div>
+        <div class="cta"><a class="btn" href="#carte">Découvrir la carte</a><a class="btn line" href="tel:+33388860789">Appeler 03 88 86 07 89</a></div>
       </div>
       <aside class="hcard" aria-label="Informations pratiques">
         <p class="k">Ouvert tous les jours</p>
@@ -310,7 +314,7 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
       </aside>
     </div>
   </div>
-  <div class="ticker" aria-hidden="true"><div id="tick"><span>Kebab</span>/<span>Grillades</span>/<span>Pide</span>/<span>Pizza</span>/<span>Tacos</span>/</div></div>
+  <div class="ticker" aria-hidden="true"><div id="tick"><span>Pide</span>/<span>Pizza</span>/<span>Tacos</span>/<span>Kebab</span>/<span>Grillades</span>/</div></div>
 </header>
 
 <main id="contenu">
@@ -357,7 +361,6 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
         <a class="btn" href="tel:+33388860789">Appeler 03 88 86 07 89</a>
         <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=Ankara+restaurant+4A+rue+du+Mar%C3%A9chal+Leclerc+67110+Niederbronn-les-Bains" target="_blank" rel="noopener noreferrer">Google Maps</a>
         <a class="btn line" href="https://waze.com/ul?q=4A%20rue%20du%20Mar%C3%A9chal%20Leclerc%2067110%20Niederbronn-les-Bains&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
-        <a class="btn line" href="https://www.ubereats.com/fr/store/ankara-restaurant/C1FfeYFoWXKOtuSmWRKifg" target="_blank" rel="noopener noreferrer">Uber Eats</a>
       </div>
       <div class="mapbox" id="mapbox"><small>La carte est fournie par Google Maps.</small><button type="button" class="btn line" id="showmap">Afficher la carte</button></div>
       
