@@ -218,6 +218,26 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
 @media (max-width:820px){.hcard{justify-self:stretch;width:100%}}
 .pcard{display:flex;flex-direction:column}.pcard>div{display:flex;flex-direction:column;flex:1}.pcard .pr{margin-top:auto}
 @media (max-width:820px){.hero h1{font-size:30vw}}
+
+.menu-burger{display:none}
+.menu-more{display:none}
+@media (max-width:820px){
+  .menu-burger{display:flex;align-items:center;gap:.8rem;width:100%;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:.8rem 1rem;text-align:left;cursor:pointer;box-shadow:0 8px 18px #17121012}
+  .menu-burger>span:nth-child(2){display:flex;flex:1;flex-direction:column;gap:.15rem}
+  .menu-burger small{font:700 .65rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+  .menu-burger strong{font:400 1.35rem/1 var(--head);text-transform:uppercase}
+  .menu-burger>b{font-size:1.25rem;color:var(--red);transition:transform .25s ease}
+  .menu-burger[aria-expanded="true"]>b{transform:rotate(180deg)}
+  .menu-burger-icon{display:flex;flex-direction:column;gap:4px;width:24px}
+  .menu-burger-icon i{display:block;height:2px;width:100%;background:var(--red);border-radius:2px}
+  .tabs{display:none}
+  .tabs.menu-open{display:grid;grid-template-columns:1fr 1fr;position:static;overflow:visible;margin:0;padding:0;background:none;box-shadow:none;gap:.45rem}
+  .tabs.menu-open button{min-width:0;width:100%;font-size:1.05rem;border-radius:9px;padding:.55rem .7rem;text-align:left}
+  #list .it:nth-child(n+7){display:none}
+  #list.menu-list-expanded .it:nth-child(n+7){display:flex}
+  .menu-more{display:block;width:100%;margin-top:.75rem;border:1px dashed var(--red);border-radius:8px;background:transparent;color:var(--red);padding:.7rem;font:700 .85rem var(--body);cursor:pointer}
+  .menu-more:hover{background:var(--red);color:#fff}
+}
 </style>
 </head>
 <body>
@@ -265,6 +285,11 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
   <div class="wrap">
     <h2>La carte</h2>
     <div class="menu-grid">
+      <button class="menu-burger" id="menu-burger" type="button" aria-expanded="false" aria-controls="tabs">
+        <span class="menu-burger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span><small>Catégories</small><strong id="menu-current">Sandwichs &amp; tacos</strong></span>
+        <b aria-hidden="true">⌄</b>
+      </button>
       <div class="tabs" id="tabs" role="group" aria-label="Catégories de la carte"></div>
       <div>
         <div id="list" aria-live="polite"></div>
@@ -324,12 +349,23 @@ const C=[
 ["Boissons",[
 ["Canette","2,00","33 cl"],["Red Bull","3,00"],["Bouteille","3,50","1,5 L"],["Espresso","1,50"],["Grand café","2,00"],["Café au lait","2,00"]]]
 ];
-const tabs=document.getElementById('tabs'),list=document.getElementById('list');
+const tabs=document.getElementById('tabs'),list=document.getElementById('list'),menuBurger=document.getElementById('menu-burger'),menuCurrent=document.getElementById('menu-current');
 function show(i){
   [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  const previousMore=list.parentElement.querySelector('.menu-more');
+  if(previousMore)previousMore.remove();
+  list.classList.remove('menu-list-expanded');
   list.innerHTML=C[i][1].map(x=>'<div class="it"><div class="nn"><span class="n">'+x[0]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span><span class="d"></span></div><b>'+(x[1]==='Offert'?'Offert':x[1]+' €')+'</b></div>').join('');
+  if(menuCurrent)menuCurrent.textContent=C[i][0];
+  if(menuBurger&&tabs.classList.contains('menu-open')){tabs.classList.remove('menu-open');menuBurger.setAttribute('aria-expanded','false')}
+  if(C[i][1].length>6){
+    const more=document.createElement('button');more.type='button';more.className='menu-more';more.textContent='Voir toute la catégorie';
+    more.addEventListener('click',()=>{const expanded=list.classList.toggle('menu-list-expanded');more.textContent=expanded?'Réduire la catégorie':'Voir toute la catégorie'});
+    list.after(more);
+  }
 }
 C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+c[0]+'</span><small>'+c[1].length+' plats</small>';b.onclick=()=>show(i);tabs.appendChild(b)});
+if(menuBurger){menuBurger.addEventListener('click',()=>{const open=!tabs.classList.contains('menu-open');tabs.classList.toggle('menu-open',open);menuBurger.setAttribute('aria-expanded',String(open))})}
 show(0);
 const tk=document.getElementById('tick');tk.innerHTML+=tk.innerHTML;
 
