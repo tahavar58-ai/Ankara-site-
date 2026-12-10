@@ -32,6 +32,9 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 @keyframes float-card{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
 @keyframes pulse-dot{0%,100%{box-shadow:0 0 0 0 #3fcf7266}50%{box-shadow:0 0 0 7px #3fcf7200}}
 @keyframes item-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes hero-orbit{0%{transform:translate3d(-4%,0,0) scale(1)}100%{transform:translate3d(5%,3%,0) scale(1.12)}}
+@keyframes ember-drift{0%,100%{transform:translateY(0) rotate(0deg);opacity:.22}50%{transform:translateY(-14px) rotate(4deg);opacity:.5}}
+@keyframes badge-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1)}
 .reveal.in-view{opacity:1;transform:none}
 .scroll-progress{position:fixed;inset:0 0 auto;z-index:1001;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--red));box-shadow:0 1px 10px #c8202b88;pointer-events:none;transition:width .08s linear}
@@ -55,6 +58,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 /* Hero */
 .hero{background:radial-gradient(circle at 84% 18%,#c8202b33 0,transparent 28%),var(--coal);color:var(--coal-ink);overflow:hidden;position:relative}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.14;background-image:linear-gradient(135deg,transparent 0 48%,#fff 49% 50%,transparent 51%);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 78%)}
+.hero::after{content:"";position:absolute;z-index:0;width:28rem;height:28rem;right:-10rem;top:4rem;border-radius:50%;background:radial-gradient(circle,#e0343f66 0,transparent 68%);filter:blur(10px);animation:hero-orbit 9s ease-in-out infinite alternate;pointer-events:none}.hero>.wrap,.hero>.ticker{position:relative;z-index:1}
 .nav{display:flex;align-items:center;gap:1.5rem;padding-block:1.2rem}
 .nav .logo{font-family:var(--head);font-size:1.6rem;text-decoration:none;letter-spacing:.04em}
 .nav ul{display:flex;gap:1.6rem;list-style:none;margin:0 0 0 auto;padding:0;font-weight:600}
@@ -67,7 +71,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 .hero .lead{max-width:34ch;font:400 clamp(1.25rem,2.3vw,1.65rem)/1.35 var(--accent);letter-spacing:-.01em;margin:1.6rem 0 1.4rem}
 .badge{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;margin:0 0 1.6rem;padding:.4rem .9rem;border:1px solid #ffffff40;border-radius:999px;font-size:.98rem}
 .badge i{width:.65rem;height:.65rem;border-radius:50%;background:#777}
-.badge.open i{background:#3fcf72;animation:pulse-dot 2s ease-in-out infinite}
+.badge.open i{background:#3fcf72;animation:pulse-dot 2s ease-in-out infinite}.badge{animation:badge-breathe 4s ease-in-out infinite}
 .hero .cta{display:flex;flex-wrap:wrap;gap:.8rem;padding-bottom:clamp(2rem,5vw,3.5rem)}
 .hero .btn.line:hover{background:var(--coal-ink);color:var(--coal);border-color:var(--coal-ink)}
 .arch{position:relative;justify-self:end;width:min(100%,340px);aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(170deg,#E0343F,#8E141C 85%)}
@@ -78,7 +82,7 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 .ticker div{display:inline-block;font-family:var(--head);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.8rem);text-transform:uppercase;letter-spacing:.04em;animation:tick 38s linear infinite}.ticker span{display:inline-block;transition:color .25s ease;}.ticker span:hover{color:var(--gold)}
 .ticker span{margin-inline:1.3rem}
 @keyframes tick{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.ticker div,.badge.open i,.hcard,.hero .tag,.hero h1,.hero .lead,.hero .badge,.hero .cta,.it{animation:none}.reveal{opacity:1;transform:none;transition:none}.tile,.pcard,.btn,.pcard img,.tile.ph img,.arch svg{transition:none}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.ticker div,.badge.open i,.badge,.hcard,.hero .tag,.hero h1,.hero .lead,.hero .badge,.hero .cta,.hero::after,.it{animation:none}.reveal{opacity:1;transform:none;transition:none}.tile,.pcard,.btn,.pcard img,.tile.ph img,.arch svg{transition:none}html{scroll-behavior:auto}}
 
 section{padding-block:clamp(3.5rem,8vw,6.5rem)}
 h2{font-size:clamp(2.35rem,5.5vw,4.5rem);margin-bottom:1.2rem;text-wrap:balance}
@@ -180,7 +184,7 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
 .pop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
 .pcard.reveal:nth-child(2){transition-delay:.08s}.pcard.reveal:nth-child(3){transition-delay:.16s}.pcard.reveal:nth-child(4){transition-delay:.24s}
-.pcard:hover{transform:translateY(-4px);box-shadow:0 14px 28px #0000001f}
+.pcard:hover{transform:translateY(-4px) perspective(700px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));box-shadow:0 18px 32px #00000024}.map{transition:transform .35s ease,box-shadow .35s ease}.map:hover{transform:perspective(900px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg));box-shadow:0 18px 32px #17121026}
 .pcard img{width:100%;height:170px;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.22,1,.36,1)}
 .pcard:hover img{transform:scale(1.06)}
 .pcard>div{padding:1rem 1.1rem 1.2rem}
@@ -403,6 +407,14 @@ if('IntersectionObserver' in window){
 const progress=document.getElementById('scroll-progress');
 const updateProgress=()=>{if(progress){const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?(scrollY/max)*100:0)+'%'}};
 addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);updateProgress();
+
+// Subtle pointer depth on desktop cards; disabled for touch and reduced-motion users.
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  document.querySelectorAll('.pcard,.map').forEach(card=>{
+    card.addEventListener('pointermove',event=>{const r=card.getBoundingClientRect(),x=(event.clientX-r.left)/r.width-.5,y=(event.clientY-r.top)/r.height-.5;card.style.setProperty('--tilt-x',(x*5)+'deg');card.style.setProperty('--tilt-y',(-y*5)+'deg')});
+    card.addEventListener('pointerleave',()=>{card.style.setProperty('--tilt-x','0deg');card.style.setProperty('--tilt-y','0deg')});
+  });
+}
 
 </script>
 </body>
