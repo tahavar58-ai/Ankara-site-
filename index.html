@@ -278,6 +278,14 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
   .menu-burger strong{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .map address{max-width:100%;overflow-wrap:anywhere;font-size:clamp(1.4rem,7vw,2rem)}
   .map .row .btn{font-size:.85rem;padding:.65rem .8rem}
+
+  /* Mobile : un hero direct, sans doublons ni surcharge visuelle. */
+  .nav>.btn{display:none}
+  .hero .tag{display:none}
+  .hero .cta .btn.line{display:none}
+  .hero-grid{padding-block:3rem 4.5rem}
+  .rotisserie-3d{bottom:1.5rem;height:clamp(280px,76vw,350px);opacity:.52}
+  .ticker{display:none}
   .foot-top{font-size:.82rem;line-height:1.45}
 }
 @media (max-width:380px){
@@ -308,7 +316,7 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
       <div class="hero-copy">
         <p class="tag">Le goût du feu</p>
         <h1>Ankara</h1>
-        <div class="cta"><a class="btn" href="#carte">Découvrir la carte</a><a class="btn line" href="tel:+33388860789">Appeler 03 88 86 07 89</a></div>
+        <div class="cta"><a class="btn" href="#carte">Voir la carte</a><a class="btn line" href="tel:+33388860789">Appeler 03 88 86 07 89</a></div>
       </div>
     </div>
   </div>
