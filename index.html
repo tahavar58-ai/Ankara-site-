@@ -597,6 +597,13 @@ footer{background:#0A0807;color:#F0E4D4}
   .nav ul.open,.burger,.burger span,.btn,.menu-burger{animation:none;transition:none}
 }
 
+/* Apparition de la broche quand sa zone entre dans le viewport. */
+.rotisserie-3d.reveal-ready{opacity:0;transform:translateY(30px) scale(.96);transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1)}
+.rotisserie-3d.reveal-ready.reveal-visible{opacity:var(--rotisserie-opacity,1);transform:none}
+@media (max-width:820px){.rotisserie-3d{--rotisserie-opacity:.48}}
+@media (max-width:380px){.rotisserie-3d{--rotisserie-opacity:.45}}
+@media (prefers-reduced-motion:reduce){.rotisserie-3d.reveal-ready{transition:none;transform:none}.rotisserie-3d.reveal-ready.reveal-visible{opacity:var(--rotisserie-opacity,1)}}
+
 </style>
 </head>
 <body>
@@ -774,6 +781,13 @@ import * as THREE from './assets/three.module.min.js';
 const stage=document.querySelector('#rotisserie-3d');
 const canvas=document.querySelector('#rotisserie-canvas');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+stage.classList.add('reveal-ready');
+if('IntersectionObserver' in window){
+ const rotisserieObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+   stage.classList.toggle('reveal-visible',entry.isIntersecting);
+ }),{threshold:.18,rootMargin:'0px 0px -8%'});
+ rotisserieObserver.observe(stage);
+}else stage.classList.add('reveal-visible');
 const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));
 const stageWidth=()=>Math.max(1,stage.clientWidth);
