@@ -81,9 +81,9 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 .arch:hover svg{transform:scale(1.04) rotate(1deg)}
 .arch::after{content:"";position:absolute;inset:12px 12px 0;border:2px solid #ffffffb0;border-bottom:0;border-radius:999px 999px 0 0;pointer-events:none}
 .ticker{background:var(--red);color:#fff;overflow:hidden;white-space:nowrap;padding-block:.85rem;transform:rotate(-2deg) scale(1.03);transform-origin:center;position:relative;z-index:2;margin-block:-.35rem}
-.ticker div{display:inline-block;font-family:var(--head);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.8rem);text-transform:uppercase;letter-spacing:.04em;animation:tick 38s linear infinite}.ticker span{display:inline-block;transition:color .25s ease;}.ticker span:hover{color:var(--gold)}
+.ticker div{display:flex;width:max-content;align-items:center;font-family:var(--head);font-weight:700;font-size:clamp(1.25rem,2.2vw,1.8rem);text-transform:uppercase;letter-spacing:.04em;animation:tick 30s linear infinite;will-change:transform}.ticker span{display:inline-block;transition:color .25s ease;}.ticker span:hover{color:var(--gold)}
 .ticker span{margin-inline:1.3rem}
-@keyframes tick{to{transform:translateX(-50%)}}
+@keyframes tick{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @media (prefers-reduced-motion:reduce){.ticker div,.badge.open i,.badge,.hcard,.hero .tag,.hero h1,.hero .lead,.hero .badge,.hero .cta,.hero::after,.it{animation:none}.reveal{opacity:1;transform:none;transition:none}.tile,.pcard,.btn,.pcard img,.tile.ph img,.arch svg{transition:none}html{scroll-behavior:auto}}
 
 section{padding-block:clamp(3.5rem,8vw,6.5rem)}
