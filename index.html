@@ -69,7 +69,10 @@ h1,h2,h3{font-family:var(--head);font-weight:700;margin:0;line-height:1;letter-s
 .nav ul a:hover{opacity:1}.nav ul a:hover::after{right:0}
 .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(2rem,6vw,5rem);align-items:end;min-height:35rem;padding-block:clamp(3rem,7vw,6rem) clamp(3.5rem,8vw,6.5rem);position:relative}
 .hero-copy{align-self:end;position:relative;z-index:2;max-width:42rem}
-.hero-durum{position:absolute;z-index:0;right:3%;bottom:2.5rem;width:clamp(300px,39vw,540px);opacity:.22;filter:saturate(.9) contrast(1.08) drop-shadow(0 24px 35px #0008);transform:rotate(4deg);pointer-events:none;user-select:none}
+.rotisserie-3d{position:absolute;z-index:0;right:1%;bottom:.8rem;width:clamp(300px,37vw,530px);height:clamp(330px,42vw,560px);pointer-events:none;filter:drop-shadow(0 28px 26px #0009);isolation:isolate}
+.rotisserie-3d::before{content:"";position:absolute;left:50%;bottom:10%;width:62%;height:18%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,#f2a13b66 0,#c8202b22 42%,transparent 72%);filter:blur(18px);z-index:-1}
+.rotisserie-3d canvas{display:block;width:100%;height:100%;opacity:.98}
+.rotisserie-3d.is-unavailable{background:radial-gradient(ellipse at 50% 55%,#b3482f88 0,#4c171452 38%,transparent 70%);border-radius:50%;opacity:.4}
 .hero h1{font-size:clamp(4.5rem,10vw,9.5rem);line-height:.82;margin-left:-.03em;letter-spacing:-.075em;text-shadow:0 8px 30px #0008}
 .hero .lead{max-width:34ch;font:400 clamp(1.25rem,2.3vw,1.65rem)/1.35 var(--accent);letter-spacing:-.01em;margin:1.6rem 0 1.4rem}
 .badge{display:inline-flex;align-items:center;gap:.55rem;font-weight:600;margin:0 0 1.6rem;padding:.55rem 1rem;border:1px solid #ffffff40;border-radius:999px;font-size:.95rem;background:#ffffff08;color:var(--hero-muted);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -256,7 +259,7 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
   .burger{flex:0 0 44px;width:44px;height:44px}
   .hero-grid{gap:1.5rem;padding-block:2.5rem 3rem;min-height:0}
   .hero-copy{padding-bottom:0}
-  .hero-durum{right:-18%;bottom:8rem;width:78%;opacity:.15;transform:rotate(8deg)}
+  .rotisserie-3d{right:-18%;bottom:7.5rem;width:94%;height:clamp(290px,82vw,370px);opacity:.62;filter:drop-shadow(0 20px 22px #0009)}
   .hero h1{display:block;width:100%;max-width:100%;font-size:clamp(3.5rem,17vw,5.2rem);line-height:.9;letter-spacing:-.11em;white-space:nowrap;overflow:visible}
   .hero .tag{max-width:100%;letter-spacing:.14em;line-height:1.25}
   .badge{max-width:100%;font-size:.82rem;min-height:44px}
@@ -298,7 +301,9 @@ footer{background:var(--coal);color:var(--coal-ink);padding-top:1.8rem;font-size
       <button class="burger" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
     </nav>
     <div class="hero-grid">
-      <img class="hero-durum" src="assets/durum-hero.png" alt="" aria-hidden="true">
+      <div class="rotisserie-3d" id="rotisserie-3d" role="img" aria-label="Broche de viande grillée en rotation lente">
+        <canvas id="rotisserie-canvas" aria-hidden="true"></canvas>
+      </div>
       <div class="hero-copy">
         <p class="tag">Le goût du feu</p>
         <h1>Ankara</h1>
@@ -455,6 +460,55 @@ if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: r
   });
 }
 
+</script>
+<script type="module">
+import * as THREE from './assets/three.module.min.js';
+
+const stage=document.getElementById('rotisserie-3d');
+const canvas=document.getElementById('rotisserie-canvas');
+if(stage&&canvas){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const seed=(n)=>{const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x)};
+  const texture=()=>{
+    const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');
+    x.fillStyle='#8b3820';x.fillRect(0,0,256,256);
+    for(let i=0;i<2200;i++){const v=45+Math.floor(seed(i)*100);x.fillStyle=`rgb(${v+42},${Math.max(15,v-10)},${Math.max(8,v-28)})`;x.fillRect(seed(i+5)*256,seed(i+8)*256,1+seed(i+10)*3,1+seed(i+12)*3)}
+    for(let i=0;i<18;i++){x.strokeStyle=i%3?'#24100dcc':'#e28a3d88';x.lineWidth=2+seed(i+20)*5;x.beginPath();x.moveTo(seed(i+30)*256,seed(i+31)*256);x.lineTo(seed(i+32)*256,seed(i+33)*256);x.stroke()}
+    const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(2,3);return t;
+  };
+  try{
+    const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+    const scene=new THREE.Scene();
+    const camera=new THREE.PerspectiveCamera(28,1,.1,100);camera.position.set(0,.35,7.4);camera.lookAt(0,.05,0);
+    scene.add(new THREE.HemisphereLight(0xffd7a0,0x160b09,1.5));
+    const key=new THREE.PointLight(0xff8a3d,20,9,2);key.position.set(3,2.6,4);scene.add(key);
+    const fill=new THREE.PointLight(0x8f1f20,12,7,2);fill.position.set(-3,.7,2);scene.add(fill);
+    const rim=new THREE.DirectionalLight(0xffc27b,2.4);rim.position.set(-2,4,-4);scene.add(rim);
+    const rig=new THREE.Group();rig.position.y=.05;scene.add(rig);
+    const steel=new THREE.MeshStandardMaterial({color:0x241b18,metalness:.85,roughness:.28});
+    const rod=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,4.8,20),steel);rig.add(rod);
+    const capGeo=new THREE.CylinderGeometry(.28,.28,.18,28);const capMat=new THREE.MeshStandardMaterial({color:0x30231e,metalness:.7,roughness:.3});
+    [-2.35,2.35].forEach(y=>{const cap=new THREE.Mesh(capGeo,capMat);cap.position.y=y;rig.add(cap)});
+    const meatTexture=texture();
+    const profile=[];
+    for(let i=0;i<=24;i++){const y=-1.9+i*.158;const edge=Math.min(1,Math.min(i,24-i)/3);const r=(.82+seed(i+70)*.28+Math.sin(i*.9)*.06)*(.72+.28*edge);profile.push(new THREE.Vector2(r,y))}
+    const geo=new THREE.LatheGeometry(profile,48);geo.computeVertexNormals();
+    const mat=new THREE.MeshPhysicalMaterial({map:meatTexture,color:0xb84b25,roughness:.88,metalness:.02,clearcoat:.08,clearcoatRoughness:.78});
+    const meat=new THREE.Mesh(geo,mat);meat.rotation.y=.4;meat.scale.set(1.03,1,1.03);rig.add(meat);
+    for(let i=0;i<5;i++){const y=-1.25+i*.63,r=.98+seed(i+180)*.15;const ring=new THREE.Mesh(new THREE.TorusGeometry(r,.014,6,48),new THREE.MeshStandardMaterial({color:0x32140d,roughness:1}));ring.rotation.x=Math.PI/2;ring.position.y=y;rig.add(ring)}
+    for(let i=0;i<26;i++){const y=-1.55+seed(i+200)*3.05,a=seed(i+210)*Math.PI*2,r=.83+seed(i+220)*.24;const ember=new THREE.Mesh(new THREE.SphereGeometry(.035+seed(i+230)*.04,8,6),new THREE.MeshStandardMaterial({color:0x1c0d0a,roughness:1}));ember.position.set(Math.cos(a)*r,y,Math.sin(a)*r);ember.scale.set(1.7,.5,.45);rig.add(ember)}
+    rig.scale.setScalar(.88);
+    const ground=new THREE.Mesh(new THREE.CircleGeometry(1.5,48),new THREE.MeshBasicMaterial({color:0x120706,transparent:true,opacity:.3}));ground.rotation.x=-Math.PI/2;ground.position.y=-2.42;ground.scale.set(1.4,.62,1);scene.add(ground);
+    let targetX=0,targetZ=0,active=true,last=performance.now();
+    const resize=()=>{const r=stage.getBoundingClientRect();const w=Math.max(1,r.width),h=Math.max(1,r.height);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+    new ResizeObserver(resize).observe(stage);resize();
+    if(matchMedia('(pointer:fine)').matches&&!reduced)window.addEventListener('pointermove',e=>{targetX=((e.clientX/innerWidth)-.5)*.12;targetZ=((e.clientY/innerHeight)-.5)*.06},{passive:true});
+    if('IntersectionObserver' in window)new IntersectionObserver(es=>{active=es[0].isIntersecting}).observe(stage);
+    const frame=now=>{const dt=Math.min((now-last)/1000,.05);last=now;if(active){rig.rotation.y+=dt*.34;rig.rotation.x+=(targetZ-rig.rotation.x)*.035;rig.rotation.z+=(targetX-rig.rotation.z)*.035;rig.position.y=.05+Math.sin(now*.00115)*.045;renderer.render(scene,camera)}requestAnimationFrame(frame)};
+    if(reduced){renderer.render(scene,camera)}else{requestAnimationFrame(frame)}
+  }catch(error){stage.classList.add('is-unavailable');canvas.hidden=true;console.warn('WebGL broche indisponible',error)}
+}
 </script>
 </body>
 </html>
