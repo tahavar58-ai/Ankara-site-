@@ -433,6 +433,23 @@ footer{background:#0A0807;color:#F0E4D4}
 .nav{background:#ffffff08;border-color:#ffffff1c}.burger{background:#2C211B;border-color:#C18B5266}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15100E;--ink:#F0E4D4;--muted:#B5A596;--line:#493C34;--alt:#241A16;--card:#2C211B}}
 
+/* Dernier réglage mobile : une composition plus aérée et plus lisible. */
+@media (max-width:820px){
+  .hero-grid{min-height:34rem;padding:3.25rem 0 4.5rem}
+  .hero-copy{max-width:100%;padding-top:1.25rem}
+  .hero-copy::before{margin-bottom:1.25rem}
+  .hero h1{font-size:clamp(4.1rem,19vw,5.7rem);line-height:.94}
+  .hero .cta{gap:.8rem;margin-top:1.5rem;max-width:15rem}
+  .hero .cta .btn{min-height:50px;padding-inline:1.2rem}
+  .rotisserie-3d{right:-10%;bottom:1rem;width:87%;height:clamp(290px,78vw,360px);opacity:.64}
+}
+@media (max-width:380px){
+  .hero-grid{min-height:31rem;padding:2.9rem 0 3.7rem}
+  .hero-copy{max-width:100%;padding-top:1rem}
+  .hero .cta{margin-top:1.25rem;max-width:14rem}
+  .rotisserie-3d{right:-14%;width:93%;height:285px;opacity:.6}
+}
+
 </style>
 </head>
 <body>
