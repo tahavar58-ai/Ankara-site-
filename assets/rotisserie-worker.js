@@ -265,7 +265,7 @@ function loop() {
   const now = performance.now();
   const dt = Math.min((now - lastTime) / 1000, .05); lastTime = now;
   const t = now / 1000;
-  if (!reduced) { rotator.rotation.y += dt * .32; rotator.position.y = .05 + Math.sin(t * .9) * .045; }
+  if (!reduced) { rotator.rotation.y += dt * .8; rotator.position.y = .05 + Math.sin(t * .9) * .045; }
   for (let i = 0; i < smokeCount; i++) { const d = smokeData[i]; d.y += dt * d.s; d.x += Math.sin(t * .55 + i) * dt * .025; if (d.y > 2.15) { d.y = -1.65; d.x = (randomAtmos(i + Math.floor(t)) * 2 - 1) * .9; } smokePos[i * 3] = d.x; smokePos[i * 3 + 1] = d.y; smokePos[i * 3 + 2] = d.z; }
   smokeGeo.attributes.position.needsUpdate = true;
   for (let i = 0; i < emberCount; i++) { const d = emberData[i]; d.y += dt * d.s * .28; d.x += Math.sin(t * 1.4 + d.phase) * dt * .035; if (d.y > 1.5) { d.y = -1.85; d.x = (randomAtmos(i + 90 + Math.floor(t)) * 2 - 1) * 1.1; } emberPos[i * 3] = d.x; emberPos[i * 3 + 1] = d.y; emberPos[i * 3 + 2] = d.z; }
