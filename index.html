@@ -972,6 +972,44 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
   #carte #list .it b{font-size:.8rem}
 }
 
+/* Carte mobile finale : lecture confortable et ouverture comme un volet de carte. */
+@keyframes menu-panel-in{
+  from{opacity:0;transform:translateY(-6px)}
+  to{opacity:1;transform:none}
+}
+@keyframes menu-option-in{
+  from{opacity:0;transform:translateY(4px)}
+  to{opacity:1;transform:none}
+}
+@media (max-width:820px){
+  #carte .menu-burger strong{font-size:1rem}
+  #carte .menu-burger small{font-size:.58rem}
+  #carte .tabs.menu-open{animation:menu-panel-in .22s cubic-bezier(.22,1,.36,1) both}
+  #carte .tabs.menu-open button{font-size:.84rem;padding:.38rem 0}
+  #carte .tabs.menu-open button small{font-size:.55rem}
+  #carte .tabs.menu-open button{animation:menu-option-in .24s cubic-bezier(.22,1,.36,1) both}
+  #carte .tabs.menu-open button:nth-child(2){animation-delay:30ms}
+  #carte .tabs.menu-open button:nth-child(3){animation-delay:60ms}
+  #carte .tabs.menu-open button:nth-child(4){animation-delay:90ms}
+  #carte .tabs.menu-open button:nth-child(5){animation-delay:120ms}
+  #carte .tabs.menu-open button:nth-child(6){animation-delay:150ms}
+  #carte .tabs.menu-open button:nth-child(7){animation-delay:180ms}
+  #carte .tabs.menu-open button:nth-child(8){animation-delay:210ms}
+  #carte #list{gap:0 1.1rem;margin-top:.8rem}
+  #carte #list .it,#carte #list .it:hover{padding:.72rem 0}
+  #carte #list .it .n{font-size:.86rem;line-height:1.22}
+  #carte #list .it b{font-size:1rem}
+}
+@media (max-width:380px){
+  #carte #list{gap:0 .85rem}
+  #carte #list .it,#carte #list .it:hover{padding:.66rem 0}
+  #carte #list .it .n{font-size:.8rem}
+  #carte #list .it b{font-size:.94rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #carte .tabs.menu-open,#carte .tabs.menu-open button{animation:none}
+}
+
 </style>
 </head>
 <body>
