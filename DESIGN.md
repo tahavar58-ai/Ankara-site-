@@ -1,17 +1,16 @@
-# Ankara — système visuel premium
+# Ankara — système visuel « Braise & Paprika »
 
 ## Intention
 
-Ankara est un restaurant turc de quartier à l’identité nocturne et chaleureuse. Le site doit faire comprendre en quelques secondes ce que l’on mange, où se trouve le restaurant et comment consulter la carte. La broche 3D est la signature principale : elle apporte le mouvement et la profondeur, tandis que le reste de l’interface reste éditorial, lisible et calme.
+Ankara est un restaurant turc de quartier à l’identité chaleureuse, gourmande et puissante. Le site doit faire comprendre en quelques secondes ce que l’on mange, où se trouve le restaurant et comment consulter la carte. La broche 3D est la signature principale : elle apporte le mouvement et la profondeur, tandis que le reste de l’interface s’appuie sur des surfaces de braise et des transitions paprika.
 
 ## Direction artistique
 
-- **Charbon profond** `#090706` : profondeur du hero et du footer.
-- **Brun fumé** `#120D0B` : fond principal, pour rappeler la cuisson et la salle en soirée.
-- **Brun surface** `#251914` : cartes, menu et contrôles interactifs.
-- **Ivoire chaud** `#F3E8DA` : texte principal et contraste doux, jamais blanc pur.
-- **Cuivre braisé** `#C87545` : action principale, boutons et états actifs.
-- **Or braisé** `#D2A061` : slogan, repères et lumière de la scène 3D.
+- **Charbon profond** `#211613` : fonds principaux, hero et footer.
+- **Brun viande grillée** `#57291E` : sections secondaires, cartes et menu.
+- **Rouge paprika** `#A83F26` : bordures, états actifs et profondeur des CTA.
+- **Orange feu** `#E66B2E` : boutons, actions importantes et repères d’interaction.
+- **Or épicé** `#D5A13A` : titres, prix, navigation et détails de contraste.
 
 ## Palette extraite
 
@@ -35,7 +34,7 @@ Le mobile est une expérience dédiée, pas une simple réduction du desktop : h
 
 - Une seule signature spectaculaire : la broche 3D.
 - Une seule action dominante par écran : consulter la carte ou commander par téléphone.
-- Des contrastes chauds et nuancés, sans vert ni blanc dominant.
+- Des contrastes de braise, avec des dégradés courts entre charbon, brun, paprika et orange.
 - Des composants structurés, avec des rayons mesurés plutôt qu’un effet de “kit de cartes”.
 - Les animations répondent à une intention : entrée de la broche, ouverture du menu, pression des CTA et apparition discrète du contenu.
 - `prefers-reduced-motion`, focus visible, cibles tactiles et contenus réels sont préservés.
