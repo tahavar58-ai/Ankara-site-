@@ -1038,6 +1038,36 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
   .mobile-actions a{transition:none}
 }
 
+/* Carte mobile : navigation horizontale discrète, comme un onglet de comptoir. */
+@keyframes menu-list-swap{
+  from{opacity:.35;transform:translateY(5px)}
+  to{opacity:1;transform:none}
+}
+#menu-current-count{font-style:normal}
+@media (max-width:820px){
+  #carte .menu-burger>span:nth-child(2){min-width:0;flex-wrap:wrap}
+  #carte #menu-current{max-width:65vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #carte #menu-current-count{font-size:.56rem;color:#D5A13A99;white-space:nowrap}
+  #carte .tabs.menu-open{
+    display:flex;grid-template-columns:none;flex-wrap:nowrap;gap:.2rem;overflow-x:auto;overflow-y:hidden;
+    margin:0 -.15rem .6rem;padding:.1rem .15rem .55rem;border-bottom:1px solid #A83F2666;
+    scrollbar-width:thin;scrollbar-color:#A83F2688 transparent;scroll-behavior:smooth
+  }
+  #carte .tabs.menu-open button,#carte .tabs.menu-open button[aria-pressed="true"]{
+    flex:0 0 auto;min-height:2.35rem;border:1px solid #A83F2666;border-radius:.55rem;background:#211613;
+    color:#D5A13A99;padding:.42rem .62rem;text-align:left;font-size:.73rem;line-height:1.05
+  }
+  #carte .tabs.menu-open button[aria-pressed="true"]{border-color:#D5A13A;background:#A83F26;color:#D5A13A;box-shadow:0 0 .7rem #E66B2E24}
+  #carte .tabs.menu-open button small,#carte .tabs.menu-open button[aria-pressed="true"] small{display:block;margin-top:.16rem;font-size:.5rem;color:inherit;letter-spacing:.02em}
+  #carte .tabs.menu-open button:focus-visible{outline:2px solid #D5A13A;outline-offset:2px}
+  #carte #list.menu-swap{animation:menu-list-swap .25s cubic-bezier(.22,1,.36,1) both}
+  #carte #list .it{scroll-margin-bottom:5.5rem}
+}
+@media (prefers-reduced-motion:reduce){
+  #carte .tabs.menu-open{scroll-behavior:auto}
+  #carte #list.menu-swap{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -1082,12 +1112,12 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
     <div class="menu-grid">
       <button class="menu-burger" id="menu-burger" type="button" aria-expanded="false" aria-controls="tabs">
         <span class="menu-burger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span><small>Catégories</small><strong id="menu-current" aria-live="polite">Sandwichs &amp; tacos</strong></span>
+        <span><small>Catégories</small><strong id="menu-current" aria-live="polite">Sandwichs &amp; tacos</strong><em id="menu-current-count" aria-live="polite">18 plats</em></span>
         <b aria-hidden="true">⌄</b>
       </button>
-      <div class="tabs" id="tabs" role="group" aria-label="Catégories de la carte"></div>
+      <div class="tabs" id="tabs" role="tablist" aria-label="Catégories de la carte"></div>
       <div>
-        <div id="list" aria-live="polite"></div>
+        <div id="list" role="list" aria-live="polite" aria-busy="false"></div>
         <p class="foot-note">Prix en euros.</p>
       </div>
     </div>
@@ -1147,22 +1177,29 @@ const C=[
 ["Boissons",[
 ["Canette","2,00","33 cl"],["Red Bull","3,00"],["Bouteille","3,50","1,5 L"],["Espresso","1,50"],["Grand café","2,00"],["Café au lait","2,00"]]]
 ];
-const tabs=document.getElementById('tabs'),list=document.getElementById('list'),menuBurger=document.getElementById('menu-burger'),menuCurrent=document.getElementById('menu-current');
+const tabs=document.getElementById('tabs'),list=document.getElementById('list'),menuBurger=document.getElementById('menu-burger'),menuCurrent=document.getElementById('menu-current'),menuCurrentCount=document.getElementById('menu-current-count');
 function show(i){
-  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-pressed',String(i===j));b.setAttribute('aria-label',C[j][0]+' · '+C[j][1].length+' plats')});
+  [...tabs.children].forEach((b,j)=>{const selected=i===j;b.setAttribute('aria-pressed',String(selected));b.setAttribute('aria-selected',String(selected));b.setAttribute('aria-label',C[j][0]+' · '+C[j][1].length+' plats');b.tabIndex=selected?0:-1});
   const previousMore=list.parentElement.querySelector('.menu-more');
   if(previousMore)previousMore.remove();
+  list.setAttribute('aria-busy','true');
   list.classList.remove('menu-list-expanded');
-  list.innerHTML=C[i][1].map(x=>'<div class="it"><div class="nn"><span class="n">'+x[0]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span><span class="d"></span></div><b>'+(x[1]==='Offert'?'Offert':x[1]+' €')+'</b></div>').join('');
+  list.classList.remove('menu-swap');
+  list.innerHTML=C[i][1].map(x=>'<div class="it" role="listitem"><div class="nn"><span class="n">'+x[0]+(x[2]?'<small>'+x[2]+'</small>':'')+'</span><span class="d"></span></div><b>'+(x[1]==='Offert'?'Offert':x[1]+' €')+'</b></div>').join('');
   if(menuCurrent)menuCurrent.textContent=C[i][0];
+  if(menuCurrentCount)menuCurrentCount.textContent=C[i][1].length+' plats';
   if(menuBurger&&tabs.classList.contains('menu-open')){tabs.classList.remove('menu-open');menuBurger.setAttribute('aria-expanded','false')}
   if(C[i][1].length>6){
     const more=document.createElement('button');more.type='button';more.className='menu-more';more.textContent='Voir toute la catégorie';
     more.addEventListener('click',()=>{const expanded=list.classList.toggle('menu-list-expanded');more.textContent=expanded?'Réduire la catégorie':'Voir toute la catégorie'});
     list.after(more);
   }
+  requestAnimationFrame(()=>{list.setAttribute('aria-busy','false');list.classList.add('menu-swap')});
+  const active=tabs.children[i];
+  if(active)active.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest',inline:'center'});
 }
-C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span>'+c[0]+'</span><small>'+c[1].length+' plats</small>';b.onclick=()=>show(i);tabs.appendChild(b)});
+function moveCategory(i){show((i+C.length)%C.length)}
+C.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.role='tab';b.innerHTML='<span>'+c[0]+'</span><small>'+c[1].length+' plats</small>';b.onclick=()=>show(i);b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();moveCategory(i+1);tabs.children[(i+1)%C.length].focus()}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();moveCategory(i-1);tabs.children[(i-1+C.length)%C.length].focus()}});tabs.appendChild(b)});
 if(menuBurger){menuBurger.addEventListener('click',()=>{const open=!tabs.classList.contains('menu-open');tabs.classList.toggle('menu-open',open);menuBurger.setAttribute('aria-expanded',String(open))})}
 show(0);
 
