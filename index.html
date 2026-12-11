@@ -587,6 +587,34 @@ footer{background:#0A0807;color:#F0E4D4}
   .it b{font-size:.86rem}
 }
 
+/* Mobile carte : navigation éditoriale, plats posés en lignes nom + prix. */
+@media (max-width:820px){
+  .menu-burger{min-height:0;margin-bottom:.7rem;padding:.15rem 0;border:0;border-bottom:1px solid #6a4d39;border-radius:0;background:transparent;box-shadow:none}
+  .menu-burger-icon{display:none}
+  .menu-burger>span:nth-child(2){flex-direction:row;align-items:baseline;gap:.45rem}
+  .menu-burger small{font-size:.55rem;color:#b9aa9d}
+  .menu-burger strong{font-size:.88rem;color:#d5a13a}
+  .menu-burger>b{font-size:.95rem;margin-left:.25rem;color:#d5a13a}
+  .tabs.menu-open{grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem 1rem;padding:.1rem 0 .55rem;border-bottom:1px solid #493c34}
+  .tabs.menu-open button,.tabs.menu-open button[aria-pressed="true"]{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#b9aa9d;padding:.26rem 0;text-align:left;font-size:.74rem}
+  .tabs.menu-open button[aria-pressed="true"]{color:#d5a13a;border-bottom-color:#d5a13a}
+  .tabs.menu-open button small,.tabs.menu-open button[aria-pressed="true"] small{display:inline;font-size:.52rem;color:inherit;margin:0 0 0 .25rem;letter-spacing:.04em}
+  #list{grid-template-columns:1fr 1fr;gap:0 1rem;margin-top:.45rem}
+  .it,.it:hover{min-height:0;display:flex;flex-direction:row;align-items:baseline;gap:.4rem;padding:.55rem 0;border:0;border-bottom:1px solid #493c34;border-radius:0;background:transparent}
+  .it .nn{display:block;min-width:0;flex:1}
+  .it .n{display:block;font-size:.72rem;line-height:1.2;color:#f0e4d4}
+  .it .n small{display:none}
+  .it .d{display:none}
+  .it b{flex:0 0 auto;font-size:.84rem;line-height:1;color:#d5a13a}
+  .menu-more{margin-top:.65rem;border:0;border-bottom:1px dashed #a36d38;border-radius:0;padding:.55rem 0;text-align:left}
+}
+@media (max-width:380px){
+  #list{gap:0 .75rem}
+  .it,.it:hover{padding:.5rem 0}
+  .it .n{font-size:.67rem}
+  .it b{font-size:.8rem}
+}
+
 @keyframes nav-drop{from{opacity:0;transform:translateY(-.5rem) scale(.98)}to{opacity:1;transform:none}}
 @media (max-width:820px){
   .nav ul.open{animation:nav-drop .24s cubic-bezier(.22,1,.36,1) both;transform-origin:top center}
@@ -915,6 +943,34 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
 }
 .nav .logo{animation:logo-ember-breathe 5.5s ease-in-out infinite;transform-origin:left center}
 @media (prefers-reduced-motion:reduce){.nav .logo{animation:none}}
+
+/* Dernière priorité mobile : la carte reste une liste, jamais une grille de pavés. */
+@media (max-width:820px){
+  #carte .menu-burger{min-height:0;margin-bottom:.7rem;padding:.15rem 0;border:0;border-bottom:1px solid #D5A13A66;border-radius:0;background:transparent;box-shadow:none}
+  #carte .menu-burger-icon{display:none}
+  #carte .menu-burger>span:nth-child(2){flex-direction:row;align-items:baseline;gap:.45rem}
+  #carte .menu-burger small{font-size:.55rem;color:#D5A13A99}
+  #carte .menu-burger strong{font-size:.88rem;color:#D5A13A}
+  #carte .menu-burger>b{font-size:.95rem;margin-left:.25rem;color:#D5A13A}
+  #carte .tabs.menu-open{grid-template-columns:repeat(2,minmax(0,1fr));gap:.15rem 1rem;padding:.1rem 0 .55rem;border-bottom:1px solid #A83F2666}
+  #carte .tabs.menu-open button,#carte .tabs.menu-open button[aria-pressed="true"]{border:0;border-bottom:1px solid transparent;border-radius:0;background:transparent;color:#D5A13A99;padding:.26rem 0;text-align:left;font-size:.74rem}
+  #carte .tabs.menu-open button[aria-pressed="true"]{color:#D5A13A;border-bottom-color:#E66B2E}
+  #carte .tabs.menu-open button small,#carte .tabs.menu-open button[aria-pressed="true"] small{display:inline;font-size:.52rem;color:inherit;margin:0 0 0 .25rem;letter-spacing:.04em}
+  #carte #list{grid-template-columns:1fr 1fr;gap:0 1rem;margin-top:.45rem;padding:0;background:transparent;border:0;box-shadow:none}
+  #carte #list .it,#carte #list .it:hover{min-height:0;display:flex;flex-direction:row;align-items:baseline;gap:.4rem;padding:.55rem 0;border:0;border-bottom:1px solid #A83F2666;border-radius:0;background:transparent;box-shadow:none}
+  #carte #list .it .nn{display:block;min-width:0;flex:1}
+  #carte #list .it .n{display:block;font-size:.72rem;line-height:1.2;color:#D5A13A}
+  #carte #list .it .n small{display:none}
+  #carte #list .it .d{display:none}
+  #carte #list .it b{flex:0 0 auto;font-size:.84rem;line-height:1;color:#D5A13A}
+  #carte .menu-more{margin-top:.65rem;border:0;border-bottom:1px dashed #E66B2E99;border-radius:0;background:transparent;color:#D5A13A;padding:.55rem 0;text-align:left}
+}
+@media (max-width:380px){
+  #carte #list{gap:0 .75rem}
+  #carte #list .it,#carte #list .it:hover{padding:.5rem 0}
+  #carte #list .it .n{font-size:.67rem}
+  #carte #list .it b{font-size:.8rem}
+}
 
 </style>
 </head>
