@@ -882,6 +882,14 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
 .pr a{box-shadow:0 0 12px #E66B2E66,0 3px 0 #A83F26;transition:box-shadow .25s ease,transform .2s ease}.pr a:hover{box-shadow:0 0 20px #E66B2E99,0 3px 0 #A83F26}
 @media (prefers-reduced-motion:reduce){.btn:not(.line),.pr a{transition:none}}
 
+/* Signature animée — le logo respire doucement comme une braise. */
+@keyframes logo-ember-breathe{
+  0%,100%{transform:translateY(0);text-shadow:0 0 0 #D5A13A00}
+  50%{transform:translateY(-1px);text-shadow:0 0 14px #D5A13A66}
+}
+.nav .logo{animation:logo-ember-breathe 5.5s ease-in-out infinite;transform-origin:left center}
+@media (prefers-reduced-motion:reduce){.nav .logo{animation:none}}
+
 </style>
 </head>
 <body>
