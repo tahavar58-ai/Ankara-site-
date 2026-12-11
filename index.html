@@ -1067,6 +1067,24 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
   #carte #list.menu-swap{animation:none}
 }
 
+/* Positionnement : Ankara doit être identifié en une seconde comme un kebab. */
+.hero-kebab{
+  margin:-.05rem 0 .85rem;color:#E66B2E;font-family:var(--head);font-size:clamp(1.7rem,5vw,3.8rem);
+  font-weight:800;letter-spacing:.08em;line-height:.9;text-transform:uppercase;text-shadow:0 0 .8rem #E66B2E36
+}
+.review-proof{display:flex;align-items:baseline;gap:.65rem;margin:.8rem 0 .35rem}
+.review-proof strong{color:#D5A13A;font-family:var(--head);font-size:1.55rem;letter-spacing:-.04em}
+.review-proof span{color:#D5A13AB8;font-size:.82rem}
+@media (max-width:820px){
+  .hero-kebab{margin:-.05rem 0 .7rem;font-size:clamp(1.7rem,9vw,2.5rem);letter-spacing:.06em}
+  .review-proof{margin:.65rem 0 .25rem;gap:.5rem}
+  .review-proof strong{font-size:1.35rem}
+  .review-proof span{font-size:.74rem}
+  #venir .hours{font-size:.76rem;border-spacing:0 .08rem}
+  #venir .hours td{padding:.22rem .35rem}
+  #venir .hours tr.today td{padding-top:.27rem;padding-bottom:.27rem}
+}
+
 </style>
 </head>
 <body>
@@ -1088,6 +1106,7 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
         <p class="tag">Le goût du feu</p>
         <p class="hero-mobile-kicker">Restaurant turc · Niederbronn-les-Bains</p>
         <h1>Ankara</h1>
+        <p class="hero-kebab">Kebab</p>
         <p class="hero-mobile-intro">Kebab, grillades, pide et pizza turque. À déguster sur place ou à emporter.</p>
         <div class="hero-mobile-proof" aria-label="Informations pratiques"><span>Niederbronn-les-Bains</span><i></i><span>Sur place</span><i></i><span>À emporter</span></div>
         <div class="availability" id="badge"><i aria-hidden="true"></i><span>Horaires vérifiés · 9 h – 23 h</span></div>
@@ -1125,7 +1144,7 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
 </section>
 
 <section class="avis" id="avis"><div class="wrap avis-in">
-    <div><h2>Les avis Google</h2><p class="sub">Consultez les retours de nos clients sur Google Maps avant votre visite.</p></div>
+    <div><h2>Ils parlent d’Ankara</h2><div class="review-proof"><strong>4,6/5</strong><span>Plus de 200 avis publics</span></div><p class="sub">Consultez les retours de nos clients sur Google Maps avant votre visite.</p></div>
     <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Ankara+restaurant+4A+rue+du+Mar%C3%A9chal+Leclerc+67110+Niederbronn-les-Bains" target="_blank" rel="noopener noreferrer">Voir les avis Google ↗</a>
   </div></section>
 
