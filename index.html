@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ankara — Restaurant turc à Niederbronn-les-Bains</title>
-<meta name="claude:search" content="Site vitrine du restaurant turc Ankara à Niederbronn-les-Bains, en Alsace : grillades, kebab, tacos, pide et pizza turque. Carte complète avec prix, photos des plats, horaires tous les jours, téléphone, avis Google et plan d’accès. Style charbon, crème et safran.">
-<meta name="description" content="Découvrez Ankara à Niederbronn-les-Bains : grillades, kebab, pide, pizzas et spécialités turques. Carte, horaires, téléphone.">
-<meta name="theme-color" content="#15100E">
+<meta name="claude:search" content="Site vitrine du restaurant turc Ankara à Niederbronn-les-Bains, en Alsace : grillades, kebab, tacos, pide et pizza turque. Carte complète avec prix, photos des plats, horaires, téléphone, avis Google et plan d’accès. Identité charbon, paprika et orange braise.">
+<meta name="description" content="Ankara, restaurant turc à Niederbronn-les-Bains : kebabs, grillades, pide, pizzas et spécialités turques. Consultez la carte, les prix, les horaires et l’itinéraire.">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#211613">
 <link rel="canonical" href="https://ankara-site.vercel.app/">
 <meta property="og:type" content="website"><meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://ankara-site.vercel.app/"><meta property="og:site_name" content="Ankara">
@@ -1010,6 +1011,33 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
   #carte .tabs.menu-open,#carte .tabs.menu-open button{animation:none}
 }
 
+/* Conversion mobile : les deux actions réelles restent accessibles sans masquer le contenu. */
+.mobile-actions{display:none}
+@media (max-width:820px){
+  body{padding-bottom:5.35rem}
+  .mobile-actions{
+    position:fixed;z-index:50;left:.7rem;right:.7rem;bottom:calc(.7rem + env(safe-area-inset-bottom));
+    display:grid;grid-template-columns:1fr 1fr;gap:.55rem;padding:.45rem;
+    border:1px solid #D5A13A88;border-radius:1rem;background:#211613F2;
+    box-shadow:0 .7rem 2rem #0B0706B8,0 0 .9rem #E66B2E26;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)
+  }
+  .mobile-actions a{
+    display:flex;align-items:center;justify-content:center;gap:.42rem;min-height:2.8rem;
+    border:1px solid #A83F2688;border-radius:.72rem;color:#D5A13A;background:#57291E;
+    font-family:var(--head);font-size:.78rem;font-weight:800;letter-spacing:.04em;text-decoration:none;
+    transition:background .18s ease,border-color .18s ease,transform .18s ease
+  }
+  .mobile-actions a:first-child{background:#E66B2E;color:#211613;border-color:#E66B2E;box-shadow:0 0 .9rem #E66B2E4D}
+  .mobile-actions a:hover,.mobile-actions a:focus-visible{background:#A83F26;border-color:#D5A13A;color:#D5A13A;transform:translateY(-1px)}
+  .mobile-actions a:first-child:hover,.mobile-actions a:first-child:focus-visible{background:#D5A13A;color:#211613}
+  .mobile-actions a:focus-visible{outline:2px solid #D5A13A;outline-offset:2px}
+  .mobile-actions span{font-family:var(--body);font-size:1.05rem;line-height:1}
+}
+@media (prefers-reduced-motion:reduce){
+  .mobile-actions a{transition:none}
+}
+
 </style>
 </head>
 <body>
@@ -1092,6 +1120,10 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
 </section>
 </main>
 
+<div class="mobile-actions" aria-label="Actions rapides">
+  <a href="tel:+33388860789"><span aria-hidden="true">☎</span> Appeler</a>
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=Ankara+restaurant+4A+rue+du+Mar%C3%A9chal+Leclerc+67110+Niederbronn-les-Bains" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span> Itinéraire</a>
+</div>
 <footer><div class="wrap"><div class="foot-top"><span>Ankara, 4 A rue du Maréchal Leclerc, 67110 Niederbronn-les-Bains<br>Ouvert tous les jours, 9 h – 23 h (lundi à partir de 10 h)</span><span><a href="tel:+33388860789">03 88 86 07 89</a>, © <span id="year">2026</span> Ankara</span></div></div><div class="giant" aria-hidden="true">Ankara</div></footer>
 
 <script>
