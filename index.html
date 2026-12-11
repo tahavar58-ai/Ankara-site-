@@ -1044,27 +1044,26 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
   to{opacity:1;transform:none}
 }
 #menu-current-count{font-style:normal}
+.menu-guide{margin:.35rem 0 1.15rem;color:#D5A13A99;font-size:.86rem}
 @media (max-width:820px){
-  #carte .menu-burger>span:nth-child(2){min-width:0;flex-wrap:wrap}
-  #carte #menu-current{max-width:65vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #carte #menu-current-count{font-size:.56rem;color:#D5A13A99;white-space:nowrap}
-  #carte .tabs.menu-open{
-    display:flex;grid-template-columns:none;flex-wrap:nowrap;gap:.2rem;overflow-x:auto;overflow-y:hidden;
-    margin:0 -.15rem .6rem;padding:.1rem .15rem .55rem;border-bottom:1px solid #A83F2666;
-    scrollbar-width:thin;scrollbar-color:#A83F2688 transparent;scroll-behavior:smooth
+  #carte .menu-guide{margin:.2rem 0 .85rem;font-size:.82rem;line-height:1.35}
+  #carte .menu-burger{display:none}
+  #carte .tabs,#carte .tabs.menu-open{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem .55rem;
+    margin:0 0 .95rem;padding:0 0 .85rem;border-bottom:1px solid #A83F2666;overflow:visible
   }
-  #carte .tabs.menu-open button,#carte .tabs.menu-open button[aria-pressed="true"]{
-    flex:0 0 auto;min-height:2.35rem;border:1px solid #A83F2666;border-radius:.55rem;background:#211613;
-    color:#D5A13A99;padding:.42rem .62rem;text-align:left;font-size:.73rem;line-height:1.05
+  #carte .tabs button,#carte .tabs button[aria-pressed="true"]{
+    min-width:0;min-height:3.15rem;border:1px solid #A83F2666;border-radius:.65rem;background:#211613;
+    color:#D5A13A99;padding:.55rem .62rem;text-align:left;font-size:.78rem;line-height:1.08
   }
-  #carte .tabs.menu-open button[aria-pressed="true"]{border-color:#D5A13A;background:#A83F26;color:#D5A13A;box-shadow:0 0 .7rem #E66B2E24}
-  #carte .tabs.menu-open button small,#carte .tabs.menu-open button[aria-pressed="true"] small{display:block;margin-top:.16rem;font-size:.5rem;color:inherit;letter-spacing:.02em}
-  #carte .tabs.menu-open button:focus-visible{outline:2px solid #D5A13A;outline-offset:2px}
+  #carte .tabs button[aria-pressed="true"]{border-color:#D5A13A;background:linear-gradient(135deg,#A83F26,#57291E);color:#D5A13A;box-shadow:0 0 .7rem #E66B2E24}
+  #carte .tabs button span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #carte .tabs button small,#carte .tabs button[aria-pressed="true"] small{display:block;margin-top:.22rem;font-size:.54rem;color:inherit;letter-spacing:.02em}
+  #carte .tabs button:focus-visible{outline:2px solid #D5A13A;outline-offset:2px}
   #carte #list.menu-swap{animation:menu-list-swap .25s cubic-bezier(.22,1,.36,1) both}
   #carte #list .it{scroll-margin-bottom:5.5rem}
 }
 @media (prefers-reduced-motion:reduce){
-  #carte .tabs.menu-open{scroll-behavior:auto}
   #carte #list.menu-swap{animation:none}
 }
 
@@ -1109,6 +1108,7 @@ body{background:linear-gradient(180deg,#211613 0%,#57291E 48%,#211613 100%);back
 <section id="carte" class="menu">
   <div class="wrap">
     <h2>La carte</h2>
+    <p class="menu-guide">Choisissez une catégorie pour afficher les plats et les prix.</p>
     <div class="menu-grid">
       <button class="menu-burger" id="menu-burger" type="button" aria-expanded="false" aria-controls="tabs">
         <span class="menu-burger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
